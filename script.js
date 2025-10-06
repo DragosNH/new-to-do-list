@@ -8,10 +8,12 @@ ourForm.addEventListener("submit", (e)=>{
 });
 
 function createItem(x){
-  let ourHTML = `<li>${x} <button onclick="deleteItem(this)">Delete</button></li>`;
+  let ourHTML = `<li class="list-item"> <input type="checkbox"> ${x} <button onclick="deleteItem(this)">Delete</button></li>`;
   if (ourField.value == ""){
     alert("You need to add something in the list");
+    ourHTML.remove();
   }
+
   ourList.insertAdjacentHTML("beforeend", ourHTML);
   ourField.value = "";
   ourField.focus();
